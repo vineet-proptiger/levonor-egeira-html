@@ -28,7 +28,7 @@ window.PROPTIGER_URL = "https://www.proptiger.com/data/v1/entity/enquiry";
 // PropTiger CRM WhatsApp Links Config (Publishable Key + Project UUID)
 window.PT_WA_KEY = "pub_24a1416d_Hw2LOzvP0Y9Jva9UilvvZjDEsryHjq8N9Su-UMkFrWY";
 window.PT_PROJECT_UUID = "3294269";           // Paste Levonor Project UUID from GET /webhooks/leads/masters
-window.PT_WA_SOURCE = "organic_website";
+window.PT_WA_SOURCE = "google";
 window.PT_WA_SUB_SOURCE = "Google_WhatsApp";
 window.PT_WA_ENDPOINT = "https://crm.proptiger.com/api/v1/webhooks/leads/whatsapp_links";
 window.PT_WA_FALLBACK = "https://wa.me/919220670435?text=Hi%2C%20I'd%20like%20to%20know%20more.%20Ref%3A%20PT-WEB";
