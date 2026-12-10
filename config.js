@@ -25,6 +25,14 @@ window.SECRET_KEY = "6c7f9ad8b2a1e0f4d5a8c0b9f6e2a4d190";
 window.SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbw2MGrCI0lVGZZD049RrqM52ubNIHHZLzuk7mIg9KMVacJREV9sw05jnPMvT5OeNtWt/exec";
 window.PROPTIGER_URL = "https://www.proptiger.com/data/v1/entity/enquiry";
 
+// PropTiger CRM WhatsApp Links Config (Publishable Key + Project UUID)
+window.PT_WA_KEY = "pub_24a1416d_Hw2LOzvP0Y9Jva9UilvvZjDEsryHjq8N9Su-UMkFrWY";
+window.PT_PROJECT_UUID = "3294269";           // Paste Levonor Project UUID from GET /webhooks/leads/masters
+window.PT_WA_SOURCE = "organic_website";
+window.PT_WA_SUB_SOURCE = "Google_WhatsApp";
+window.PT_WA_ENDPOINT = "https://crm.proptiger.com/api/v1/webhooks/leads/whatsapp_links";
+window.PT_WA_FALLBACK = "https://wa.me/919220670435?text=Hi%2C%20I'd%20like%20to%20know%20more.%20Ref%3A%20PT-WEB";
+
 // ===============================================================
 // 3. Domain & URLs (Change only DOMAIN_NAME - automatically applies everywhere)
 // ===============================================================
@@ -266,10 +274,11 @@ window.applyProjectConfig = function () {
     });
   }
 
-  // 2. Update WhatsApp & Call Links
+  // 2. Update WhatsApp & Call Links (respects PT_WA_FALLBACK when CRM WhatsApp Links integration is enabled)
+  var waUrl = window.PT_WA_FALLBACK || window.WHATSAPP_URL;
   var waBtns = document.querySelectorAll("#mobile-whatsapp, .whatsapp-link, a[href*='wa.me']");
   waBtns.forEach(function (btn) {
-    if (window.WHATSAPP_URL) btn.href = window.WHATSAPP_URL;
+    if (waUrl) btn.href = waUrl;
   });
 
   var callBtns = document.querySelectorAll("#mobile-call, .call-link, a[href^='tel:']");
